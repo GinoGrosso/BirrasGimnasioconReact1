@@ -1,14 +1,7 @@
 import React from 'react'
-import {useState} from 'react'
+import {useAuth} from '../Hooks/useAuth.js';
 export default function Header() {
-    const [isLoggedIn, setIsLoggedIn] = useState(false);
-    const login = (e) => {
-      e.preventDefault();
-      setIsLoggedIn(true);
-    };
-    const logout = () => {
-      setIsLoggedIn(false);
-    };
+    const {isLoggedIn, login, logout} = useAuth();
     return (
     <div className="quilmes-background">
         <header>
